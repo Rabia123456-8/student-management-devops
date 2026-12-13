@@ -3,7 +3,7 @@ pipeline {
     environment {
         COMPOSE = '/usr/local/bin/docker-compose'
         COMPOSE_PROJECT_NAME = 'student-management-devops'
-        EMAIL_TO = 'YOUR_EMAIL@example.com'
+        EMAIL_TO = 'rabiatahir432@gmail.com'
     }
     stages {
         stage('Checkout') {
