@@ -1,43 +1,89 @@
 # Student Management DevOps Project
 
-Flask + PostgreSQL application with Docker, Jenkins and Selenium.
+A Student Management Web Application built using Flask and PostgreSQL, with Docker, Jenkins, and Selenium for DevOps automation.
 
-## Run locally
-Install Docker Desktop. Open this folder in VS Code and run:
+## 1. Project Overview
+
+This project demonstrates a complete DevOps workflow for a Student Management System. It uses Docker for containerization, Jenkins for continuous integration and deployment, and Selenium for automated testing.
+
+## 2. Technologies Used
+
+- Python Flask
+- PostgreSQL
+- Docker
+- Docker Compose
+- Jenkins
+- Selenium
+- GitHub
+
+## 3. Run Application Locally
+
+Make sure Docker Desktop is installed and running.
+
+Open the project folder in VS Code and run:
 
 ```bash
 docker compose up --build -d
 ```
 
-Open http://localhost:5000 and add a student.
+Open the application in your browser:
 
-Check containers:
+http://localhost:5000
+
+You can add students using the application form.
+
+## 4. Check Docker Containers
+
+Run:
+
 ```bash
 docker compose ps
 ```
 
-Run the separate Selenium test image:
+The application and PostgreSQL database should be running.
+
+## 5. Run Selenium Tests
+
+Build the Selenium testing image:
+
 ```bash
 docker build -t student-management-selenium ./tests
+```
+
+Run Selenium tests:
+
+```bash
 docker run --rm --network student-management-devops_default -e APP_URL=http://app:5000 student-management-selenium
 ```
 
-Stop:
+## 6. Stop the Application
+
+Run:
+
 ```bash
 docker compose down
 ```
 
-## Jenkins / EC2
-1. Give Jenkins Docker access: `sudo usermod -aG docker jenkins`
-2. Restart Jenkins: `sudo systemctl restart jenkins`
-3. Confirm `/usr/local/bin/docker-compose` exists and is executable.
-4. Create a Jenkins Pipeline job. Choose **Pipeline script from SCM**, Git, your public GitHub URL, actual default branch, and Script Path `Jenkinsfile`.
-5. Allow inbound TCP 5000 from your own IP in the EC2 security group. Restrict port 8080 to your own IP.
-6. Jenkinsfile assumes Docker Compose network `student-management-devops_default`. Keep this project name or update that network name.
+## 7. Jenkins Pipeline
 
-## Assignment email stage
-SMTP server details and recipient email are account-specific, so they are not hardcoded. Configure SMTP in **Manage Jenkins > System**, then add the Email Extension post-build step with build number, result, Jenkins URL and `report.xml` attachment. Never commit SMTP passwords.
+Jenkins is used to automate the DevOps pipeline.
 
+The pipeline includes:
 
-## Configure the Jenkins email stage
-Before running the pipeline, replace `YOUR_EMAIL@example.com` in `Jenkinsfile` with your email address. In Jenkins, install/enable the **Email Extension** plugin and configure SMTP under **Manage Jenkins > System**. The pipeline then sends build number, status, Jenkins URL and attaches `report.xml`. Email delivery will fail until valid SMTP settings and a valid recipient are configured.
+1. Fetching source code from GitHub.
+2. Performing code linting.
+3. Building the application.
+4. Deploying Docker containers.
+5. Running Selenium automated tests.
+6. Generating test reports.
+7. Sending build notifications.
+
+## 8. GitHub Repository
+
+Project source code:
+
+https://github.com/Rabia123456-8/student-management-devops
+
+## 9. Conclusion
+
+This project demonstrates how DevOps tools can automate application development, testing, containerization, and deployment.
