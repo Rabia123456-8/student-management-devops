@@ -1,1 +1,2 @@
-selenium==4.27.1\npytest==8.3.4\n
+selenium==4.27.1
+pytest==8.3.4
