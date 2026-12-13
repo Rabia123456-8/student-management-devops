@@ -39,7 +39,7 @@ pipeline {
                 sh '''
                     docker build -t student-management-selenium:${BUILD_NUMBER} ./tests
                     docker run --rm --network student-management-devops_default \
-                      -e APP_URL=http://app:5000 \
+                      -e APP_URL=http://app.local:5000 \
                       -v "$WORKSPACE:/reports" \
                       student-management-selenium:${BUILD_NUMBER} \
                       pytest -v --junitxml=/reports/report.xml
